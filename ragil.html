@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Curriculum Vitae - Muhammad Ragil</title>
+    <style>
+        /* --- Variabel Warna & Tema (Naturalis Modern) --- */
+        :root {
+            --bg-color: #f8faf9;
+            --primary-color: #2e6f40; /* Hijau Emerald */
+            --text-dark: #2c3e50;
+            --text-muted: #5a6b5c;
+            --border-color: #e2e8f0;
+            --card-bg: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-dark);
+            line-height: 1.6;
+            padding: 40px 20px;
+        }
+
+        /* --- Kontainer Utama CV --- */
+        .cv-container {
+            max-width: 850px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 50px;
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+            border: 1px solid var(--border-color);
+        }
+
+        /* --- Header / Identitas --- */
+        header {
+            text-align: center;
+            border-bottom: 2px solid var(--primary-color);
+            padding-bottom: 25px;
+            margin-bottom: 30px;
+        }
+
+        header h1 {
+            font-size: 28px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-dark);
+            margin-bottom: 5px;
+        }
+
+        header .subtitle {
+            font-size: 16px;
+            color: var(--primary-color);
+            font-weight: 600;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+        }
+
+        header .contact-info {
+            font-size: 14px;
+            color: var(--text-muted);
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        header .contact-info span {
+            display: inline-flex;
+            align-items: center;
+        }
+
+        /* --- Struktur Layout Konten --- */
+        .section {
+            margin-bottom: 30px;
+        }
+
+        .section-title {
+            font-size: 16px;
+            color: var(--primary-color);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+            font-weight: 700;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 5px;
+        }
+
+        p.summary-text {
+            color: #4a5568;
+            text-align: justify;
+            font-size: 15px;
+        }
+
+        /* --- Grid Keahlian (Skills) --- */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 15px;
+        }
+
+        .skill-item {
+            background-color: #f1f5f2;
+            padding: 12px 15px;
+            border-radius: 6px;
+            border-left: 4px solid var(--primary-color);
+        }
+
+        .skill-item h4 {
+            font-size: 14px;
+            color: var(--text-dark);
+            margin-bottom: 4px;
+        }
+
+        .skill-item p {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        /* --- List Riwayat Pekerjaan/Pendidikan --- */
+        .timeline-item {
+            margin-bottom: 20px;
+        }
+
+        .timeline-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .timeline-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 5px;
+        }
+
+        .timeline-title {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+
+        .timeline-company {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        .timeline-date {
+            font-size: 13px;
+            color: var(--text-muted);
+            font-style: italic;
+        }
+
+        .timeline-body {
+            font-size: 14px;
+            color: #4a5568;
+            padding-left: 15px;
+        }
+
+        .timeline-body li {
+            margin-bottom: 4px;
+        }
+
+        /* --- Bahasa --- */
+        .lang-list {
+            display: flex;
+            gap: 30px;
+            font-size: 14px;
+        }
+
+        .lang-list strong {
+            color: var(--text-dark);
+        }
+
+        /* --- Responsive Mode (Mobile) --- */
+        @media (max-width: 600px) {
+            body {
+                padding: 10px;
+            }
+            .cv-container {
+                padding: 20px;
+            }
+            .timeline-header {
+                flex-direction: column;
+                gap: 2px;
+            }
+            .timeline-date {
+                margin-top: 2px;
+                margin-bottom: 5px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="cv-container">
+        
+        <header>
+            <h1>Muhammad Ragil Al Rangga Saputra</h1>
+            <div class="subtitle">Network Engineer & IT Support Specialist</div>
+            <div class="contact-info">
+                <span>📍 Kota Bogor, Indonesia</span>
+                <span>•</span>
+                <span>📞 +62 85771662808</span>
+                <span>•</span>
+                <span>✉️ ragielaray008@gmail.com</span>
+            </div>
+        </header>
+
+        <div class="section">
+            <div class="section-title">Tentang Saya</div>
+            <p class="summary-text">
+                Seorang siswa tingkat akhir Teknik Komputer dan Jaringan (TKJ) yang berdedikasi tinggi, memiliki ketertarikan kuat dalam administrasi server, infrastruktur jaringan, dan pengembangan perangkat lunak (coding). Terbiasa melakukan konfigurasi perangkat jaringan, mengelola server berbasis Linux/Windows, serta menulis kode untuk otomatisasi dan pengembangan web dasar. Siap membawa keterampilan teknis dan kemampuan memecahkan masalah (troubleshooting) ke dalam lingkungan profesional IT.
+            </p>
+        </div>
+
+        <div class="section">
+            <div class="section-title">Keahlian Utama</div>
+            <div class="skills-grid">
+                <div class="skill-item">
+                    <h4>Teknik Komputer & Jaringan</h4>
+                    <p>MikroTik, Cisco, Routing, Switching, VLAN, WLAN, Troubleshooting</p>
+                </div>
+                <div class="skill-item">
+                    <h4>Administrasi Server</h4>
+                    <p>Linux (Ubuntu/Debian), Apache, Nginx, MySQL, DNS, DHCP, FTP</p>
+                </div>
+                <div class="skill-item">
+                    <h4>Coding & Scripting</h4>
+                    <p>HTML5, CSS3, JavaScript, Python (Otomatisasi), PHP (Dasar)</p>
+                </div>
+                <div class="skill-item">
+                    <h4>IT Support Umum</h4>
+                    <p>Perakitan PC, Instalasi OS, Backup Data, Network Security Dasar</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">Riwayat Pendidikan</div>
+            <div class="timeline-item">
+                <div class="timeline-header">
+                    <div>
+                        <span class="timeline-title">Teknik Komputer dan Jaringan (TKJ)</span> - 
+                        <span class="timeline-company">SMK Negeri Pilihan</span>
+                    </div>
+                    <span class="timeline-date">2024 – Sekarang</span>
+                </div>
+                <ul class="timeline-body">
+                    <li>Fokus Studi: Administrasi Infrastruktur Jaringan, Administrasi Sistem Jaringan, dan Pemrograman Dasar.</li>
+                    <li>Rata-rata Nilai Produktif: 88/100 (Sangat Memuaskan).</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">Pengalaman Proyek & Praktik</div>
+            
+            <div class="timeline-item">
+                <div class="timeline-header">
+                    <div>
+                        <span class="timeline-title">Implementasi Web Server & Router Gateway</span> - 
+                        <span class="timeline-company">Proyek Sekolah</span>
+                    </div>
+                    <span class="timeline-date">2025</span>
+                </div>
+                <ul class="timeline-body">
+                    <li>Merancang topologi jaringan menggunakan Router MikroTik sebagai gateway utama internet dengan optimasi manajemen bandwidth.</li>
+                    <li>Membangun Linux Web Server berbasis Ubuntu untuk hosting server lokal menggunakan Apache dan database MySQL.</li>
+                    <li>Membuat script otomatisasi sederhana menggunakan Python untuk backup log jaringan berkala.</li>
+                </ul>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-header">
+                    <div>
+                        <span class="timeline-title">Pengembangan Antarmuka Router & Web Dashboard</span> - 
+                        <span class="timeline-company">Proyek Mandiri</span>
+                    </div>
+                    <span class="timeline-date">2026</span>
+                </div>
+                <ul class="timeline-body">
+                    <li>Membuat kode halaman portal login interaktif yang minimalis menggunakan HTML dan CSS.</li>
+                    <li>Menerapkan fungsi JavaScript terstruktur untuk validasi akun pengguna secara real-time sebelum diberikan akses.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">Keahlian Bahasa</div>
+            <div class="lang-list">
+                <div><strong>Bahasa Indonesia:</strong> Penutur Asli (Native)</div>
+                <div><strong>Bahasa Inggris:</strong> Tingkat Dasar (Pasif)</div>
+                <div><strong>Bahasa Jerman:</strong> Tingkat Dasar (A1 - Infrastruktur & Arah)</div>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>

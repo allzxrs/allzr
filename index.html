@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Router Login Portal</title>
+    <style>
+        /* --- Tema Naturalis & Minimalis (Global) --- */
+        :root {
+            --bg-color: #f4f7f5;
+            --primary-color: #2e6f40; /* Hijau daun natural */
+            --primary-hover: #22522e;
+            --text-color: #333333;
+            --card-bg: #ffffff;
+            --border-color: #e0e6e2;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        /* --- Kartu Kontainer (Login & Dashboard) --- */
+        .container {
+            background-color: var(--card-bg);
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04);
+            border: 1px solid var(--border-color);
+            width: 100%;
+            max-width: 400px;
+            transition: all 0.3s ease;
+        }
+
+        /* --- Halaman Login --- */
+        .login-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .login-header h2 {
+            font-size: 24px;
+            color: var(--primary-color);
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .login-header p {
+            font-size: 14px;
+            color: #777;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            color: #555;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            font-size: 15px;
+            background-color: #fafbfa;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .input-group input:focus {
+            border-color: var(--primary-color);
+            background-color: #fff;
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 12px;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .btn-submit:hover {
+            background-color: var(--primary-hover);
+        }
+
+        .error-msg {
+            color: #c0392b;
+            font-size: 13px;
+            margin-top: 10px;
+            text-align: center;
+            display: none;
+        }
+
+        /* --- Halaman Utama (Dashboard) --- */
+        #dashboard-page {
+            max-width: 500px;
+        }
+
+        .dashboard-header {
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+        }
+
+        .dashboard-header h2 {
+            color: var(--primary-color);
+            font-size: 22px;
+        }
+
+        .info-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 25px;
+        }
+
+        .info-table tr {
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .info-table tr:last-child {
+            border-bottom: none;
+        }
+
+        .info-table td {
+            padding: 12px 8px;
+            font-size: 15px;
+        }
+
+        .info-table td.label {
+            font-weight: 600;
+            color: #666;
+            width: 35%;
+        }
+
+        .info-table td.value {
+            color: #222;
+        }
+
+        .btn-logout {
+            background-color: #e74c3c;
+            width: auto;
+            padding: 10px 20px;
+            float: right;
+        }
+        
+        .btn-logout:hover {
+            background-color: #c0392b;
+        }
+
+        /* Utility kelas untuk menyembunyikan elemen */
+        .hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="login-page" class="container">
+        <div class="login-header">
+            <h2>Gateway Login</h2>
+            <p>Silakan masuk ke sistem router</p>
+        </div>
+        
+        <form id="login-form" onsubmit="handleLogin(event)">
+            <div class="input-group">
+                <label for="username">Username</label>
+                <input type="text" id="username" placeholder="Masukkan username" required autocomplete="off">
+            </div>
+            
+            <div class="input-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" placeholder="Masukkan password" required>
+            </div>
+            
+            <button type="submit" class="btn-submit">Masuk</button>
+            <div id="error-message" class="error-msg">Username atau password salah!</div>
+        </form>
+    </div>
+
+    <div id="dashboard-page" class="container hidden">
+        <div class="dashboard-header">
+            <h2>Informasi Sistem</h2>
+        </div>
+        
+        <table class="info-table">
+            <tr>
+                <td class="label">Nama</td>
+                <td class="value">Muhammad Ragil Al Rangga Saputra</td>
+            </tr>
+            <tr>
+                <td class="label">Kelas</td>
+                <td class="value">11 TKJ 2</td>
+            </tr>
+            <tr>
+                <td class="label">Umur</td>
+                <td class="value">18 Tahun</td>
+            </tr>
+            <tr>
+                <td class="label">Tanggal Lahir</td>
+                <td class="value">18 September 2008</td>
+            </tr>
+            <tr>
+                <td class="label">Bidang Keahlian</td>
+                <td class="value">Teknologi Informasi dan Komunikasi</td>
+            </tr>
+        </table>
+
+        <button class="btn-submit btn-logout" onclick="handleLogout()">Keluar</button>
+        <div style="clear: both;"></div>
+    </div>
+
+    <script>
+        function handleLogin(event) {
+            event.preventDefault(); // Mencegah reload halaman saat submit
+            
+            const userIn = document.getElementById('username').value;
+            const passIn = document.getElementById('password').value;
+            const errorMsg = document.getElementById('error-message');
+            
+            // Validasi kredensial sesuai perintah
+            if (userIn === "allz" && passIn === "1234") {
+                errorMsg.style.display = "none";
+                // Sembunyikan halaman login, tampilkan dashboard
+                document.getElementById('login-page').classList.add('hidden');
+                document.getElementById('dashboard-page').classList.remove('hidden');
+            } else {
+                // Tampilkan pesan error jika salah
+                errorMsg.style.display = "block";
+            }
+        }
+
+        function handleLogout() {
+            // Reset form input
+            document.getElementById('login-form').reset();
+            // Kembali ke halaman login
+            document.getElementById('dashboard-page').classList.add('hidden');
+            document.getElementById('login-page').classList.remove('hidden');
+        }
+    </script>
+
+</body>
+</html>
